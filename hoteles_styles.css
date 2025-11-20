@@ -10,7 +10,7 @@ body {
     background-image: url('img_datos del hotel/imagenhotel_dos.jpg'); /* Cambia la URL por tu imagen */
     background-size: cover;
     background-position: center;
-    height: 500px; /* Ajusta la altura a tu gusto */
+    height: clamp(260px, 35vh, 500px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -23,7 +23,7 @@ body {
     background-image: url('img_datos del hotel/Imagenhotel_tres.jpg'); /* Cambia la URL por tu imagen */
     background-size: cover;
     background-position: center;
-    height: 500px; /* Ajusta la altura a tu gusto */
+    height: clamp(260px, 35vh, 500px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -36,7 +36,7 @@ body {
     background-image: url('img_datos del hotel/Imagenhotel_cuatro.jpg'); /* Cambia la URL por tu imagen */
     background-size: cover;
     background-position: center;
-    height: 500px; /* Ajusta la altura a tu gusto */
+    height: clamp(260px, 35vh, 500px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -92,6 +92,20 @@ body {
     display: block;
     margin-top: 10px;
     border-radius: 5px;
+}
+
+/* Responsive layout: stack side boxes on small screens */
+@media (max-width: 900px) {
+    .container { padding: 16px; gap: 16px; }
+    .left-box, .right-box { flex: 1 1 100%; }
+    .hero-text h1 { font-size: clamp(1.4rem, 3.2vw, 2.4rem); }
+}
+
+@media (max-width: 600px) {
+    .hero-text { padding: 12px; }
+    .hero-text h1 { font-size: 1.6rem; }
+    .hero-image-hoteluno, .hero-image-hoteldos, .hero-image-hoteltres { height: clamp(200px, 30vh, 360px); }
+    .left-box, .right-box { padding: 12px; }
 }
 
 /* Marco adaptativo para imágenes: se recomienda envolver la <img> en <div class="image-frame"> */

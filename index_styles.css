@@ -27,6 +27,36 @@ body {
     margin: 0 auto;
 }
 
+/* Responsive navbar: stack center search on small screens */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 8px 12px;
+    }
+    .logo {
+        height: 56px;
+    }
+    .search-input {
+        width: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .navbar-center {
+        order: 2;
+        width: 100%;
+        padding: 0 12px;
+    }
+    .navbar-left { order: 1; display:flex; align-items:center; padding:0 12px; }
+    .navbar-right { order: 3; display:flex; justify-content:space-between; padding:0 12px; }
+    .search-input { width: 100%; }
+    .search-button { padding: 10px; }
+}
+
 /*tamaño del logo de la empresa*/
 .logo {
     height: 70px;
@@ -113,9 +143,8 @@ body {
 
 /* Estilos del contenedor de cuadros (cards-container) */
 .cards-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap; /* Permite que los cuadros se envuelvan a la siguiente línea */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
     padding: 40px 20px;
     max-width: 1200px;
@@ -127,7 +156,6 @@ body {
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     overflow: hidden;
-    flex: 1 1 300px; /* Tamaño flexible que permite a los cuadros adaptarse */
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -143,8 +171,20 @@ body {
     width: 100%;
     max-width: 100%;
     height: auto; /* dejar que la imagen dicte su altura */
-    object-fit: contain;
+    object-fit: cover;
     display: block;
+}
+
+/* Card spacing on small screens */
+@media (max-width: 600px) {
+    .cards-container { padding: 20px 12px; gap: 14px; }
+    .card { border-radius: 8px; }
+    .card-content { padding: 14px; }
+    .card-title { font-size: 1.1rem; }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .card-title { font-size: 1.2rem; }
 }
 
 .card-content {
