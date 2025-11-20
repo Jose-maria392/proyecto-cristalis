@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crisalis.com</title>
+    <!--stilo del diseño del index-->
+    <link rel="stylesheet" href="index_styles.css">
+    <!--stilo del diseño de cambiar tema de las paginas html usando el boton ajustes-->
+    <link rel="stylesheet" href="boton_ajustes_temas_styles.css">
+    <!--libreria de font awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Slider de fondo: colocado antes del contenido para cubrir toda la ventana -->
+    <div id="bg-slider" aria-hidden="true">
+        <div class="bg-slide" id="bg-slide-0"></div>
+        <div class="bg-slide" id="bg-slide-1"></div>
+    </div>
+    <!--encabezado-->
+    <header class="main-header">
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-link" title="Página de inicio">
+                <img src="img_logo empresa/logotipo de la empresa Crisalis.jpg" alt="Logo de la empresa Crisalis.com" class="logo">
+            </a>
+        </div>
+        <!--barra de busqueda-->
+        <div class="navbar-center">
+            <form action="/search" method="get">
+                <!--este es el boton de la barra de busqueda pon el nombre del name como biene hai-->
+                <input type="text" name="busqueda" placeholder="Buscar Hoteles..." class="search-input">
+                <!-- este es un boton que ayuda a la barra de busqueda en buscar el objeto es que tiene la imagen de una lupa-->
+                <button type="submit" name="iconbusqueda" class="search-button" title="Buscar"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+        <!--botones de ajustes y inicio de secion -->
+        <div class="navbar-right">
+            <!--este es el boton de ajustes (sencillo: clic alterna tema) -->
+            <button class="settings-button" id="settingsButton" title="Cambiar Tema" aria-pressed="false" aria-label="Alternar tema">
+                <svg class="theme-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img">
+                    <title>Alternar tema</title>
+                    <!-- Rays (sun) -->
+                    <path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- Moon shape overlapping a filled circle to suggest sun/moon -->
+                    <path d="M12 7a5 5 0 1 0 5 5 3.5 3.5 0 0 1-5-5z" fill="currentColor" />
+                </svg>
+            </button>
+            <!-- menu desplegable al momento de dar clic en el boton de ajustes-->
+            <div id="themeDropdown" class="dropdown-menu">
+                <div class="dropdown-header">Cambiar Tema</div>
+                <a href="#" class="dropdown-item" id="lightThemeOption">Claro ☀️</a>
+                <a href="#" class="dropdown-item" id="darkThemeOption">Oscuro 🌙</a>
+            </div>
+            <!--este es el boton de iniciar sesion-->
+            <a href="login.html" name="sesion" class="login-button" title="Iniciar Sesión"><i class="fas fa-user"></i></a>
+        </div>
+    </nav>
+    </header>
+
+    <!--contenedor de los hoteles-->
+    <h1 class="centered-heading">Hoteles</h1>
+    <main>
+    <div class="cards-container">
+        <div class="card">
+            <img src="img_datos del hotel/imagenhotel_dos.jpg" alt="Descripción de la imagen 1" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">La Montaña Mágica</h3>
+                <p class="card-text">Calificacion:⭐⭐⭐⭐</p>
+                <a href="hotel_uno.html" class="card-button">
+                <label>Ver más</label>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img_datos del hotel/imagenhotel_tres.jpg" alt="Descripción de la imagen 2" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">Hotel La Palmera Dorada</h3>
+                <p class="card-text">Calificacion:⭐⭐⭐⭐</p>
+                <a href="hotel_dos.html" class="card-button">
+                <label>Ver más</label>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img_datos del hotel/imagenhotel_cuatro.jpg" alt="Descripción de la imagen 3" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">El Paraíso Perdido</h3>
+                <p class="card-text">Calificacion:⭐⭐⭐⭐⭐</p>
+                <a href="hotel_tres.html" class="card-button">
+                <label>Ver más</label>
+                </a>
+            </div>
+        </div>
+    </div>
+    </main>
+    <!--contenedor de los paquetes-->
+    <h1 class="centered-heading">Paquetes</h1>
+    <main>
+    <div class="cards-container">
+        <div class="card">
+            <img src="img_datos del hotel/Imagenpaquete_uno.jpg" alt="Descripción de la imagen 1" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">La Montaña Mágica</h3>
+                <p class="card-text">Calificacion:⭐⭐⭐⭐</p>
+                <a href="paquete_uno.html" class="card-button">
+                <label>Ver más</label>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img_datos del hotel/Imagenpaquete_dos.jpg" alt="Descripción de la imagen 2" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">Hotel La Palmera Dorada</h3>
+                <p class="card-text">Calificacion:⭐⭐⭐⭐</p>
+                <a href="paquete_dos.html" class="card-button">
+                <label>Ver más</label>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="img_datos del hotel/imgenpaquete_tres.jpg" alt="Descripción de la imagen 3" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">El Paraíso Perdido</h3>
+                <p class="card-text">Calificacion:⭐⭐⭐⭐⭐</p>
+                <a href="paquete_tres.html" class="card-button">
+                <label>Ver más</label>
+                </a>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- llama al archivo javascript para cambiar el tema de los html-->
+    <script src="cambiar_temas_en_ajustes.js"></script>
+</body>
+</html>
