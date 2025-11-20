@@ -150,10 +150,10 @@ a {
 /* Botón de configuración destacado */
 .settings-button {
     /* más visible: tamaño mayor, gradiente y animación sutil */
-    background: linear-gradient(135deg, rgba(var(--highlight-color), 0.18), rgba(var(--highlight-color), 0.10));
-    border: 1px solid rgba(var(--highlight-color), 0.18);
-    width: 56px;
-    height: 56px;
+    background: linear-gradient(135deg, rgba(var(--highlight-color), 0.30), rgba(var(--highlight-color), 0.18));
+    border: 1px solid rgba(var(--highlight-color), 0.28);
+    width: 60px;
+    height: 60px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -161,7 +161,7 @@ a {
     color: var(--highlight-text);
     padding: 8px;
     border-radius: 50%;
-    box-shadow: 0 14px 36px rgba(var(--highlight-color), 0.16), inset 0 -3px 8px rgba(255,255,255,0.04);
+    box-shadow: 0 20px 48px rgba(var(--highlight-color), 0.24), inset 0 -4px 10px rgba(255,255,255,0.06);
     transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
     animation: pulseGlow 4s ease-in-out infinite;
 }
@@ -176,14 +176,15 @@ a {
     stroke: currentColor;
 }
 
+
 .settings-button:focus {
-    outline: 3px solid rgba(var(--highlight-color), 0.36);
-    outline-offset: 3px;
+    outline: 4px solid rgba(var(--highlight-color), 0.44);
+    outline-offset: 4px;
 }
 
 .settings-button:hover {
-    transform: translateY(-4px) scale(1.06);
-    box-shadow: 0 20px 46px rgba(var(--highlight-color), 0.22), inset 0 -3px 8px rgba(255,255,255,0.06);
+    transform: translateY(-6px) scale(1.08);
+    box-shadow: 0 28px 64px rgba(var(--highlight-color), 0.30), inset 0 -4px 12px rgba(255,255,255,0.08);
 }
 
 /* Clase auxiliar para fijar el botón en la esquina superior derecha si se desea */
@@ -196,16 +197,16 @@ a {
 
 /* Estado activo/pressed — contraste más fuerte */
 .settings-button[aria-pressed="true"] {
-    background: linear-gradient(135deg, rgba(var(--highlight-color), 0.36), rgba(var(--highlight-color), 0.22));
+    background: linear-gradient(135deg, rgba(var(--highlight-color), 0.54), rgba(var(--highlight-color), 0.36));
     color: white;
-    box-shadow: 0 22px 56px rgba(var(--highlight-color), 0.28), inset 0 -4px 10px rgba(255,255,255,0.06);
-    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 30px 80px rgba(var(--highlight-color), 0.40), inset 0 -6px 14px rgba(255,255,255,0.08);
+    transform: translateY(-3px) scale(1.06);
 }
 
 @keyframes pulseGlow {
-    0% { box-shadow: 0 12px 30px rgba(var(--highlight-color), 0.12), inset 0 -3px 8px rgba(255,255,255,0.04); }
-    50% { box-shadow: 0 24px 60px rgba(var(--highlight-color), 0.20), inset 0 -3px 8px rgba(255,255,255,0.06); }
-    100% { box-shadow: 0 12px 30px rgba(var(--highlight-color), 0.12), inset 0 -3px 8px rgba(255,255,255,0.04); }
+    0% { box-shadow: 0 16px 38px rgba(var(--highlight-color), 0.18), inset 0 -4px 10px rgba(255,255,255,0.05); }
+    50% { box-shadow: 0 32px 80px rgba(var(--highlight-color), 0.30), inset 0 -6px 14px rgba(255,255,255,0.08); }
+    100% { box-shadow: 0 16px 38px rgba(var(--highlight-color), 0.18), inset 0 -4px 10px rgba(255,255,255,0.05); }
 }
 
 /*estilo del menu desplegable del boton de ajustes*/

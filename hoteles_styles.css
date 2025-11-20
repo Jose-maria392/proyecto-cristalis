@@ -99,9 +99,10 @@ body {
     display: inline-block; /* se ajusta al tamaño intrínseco de la imagen */
     padding: 6px;
     border-radius: 10px;
-    border: 6px solid rgba(13,110,253,0.10);
+    /* Borde más visible para resaltar el marco */
+    border: 6px solid rgba(13,110,253,0.18);
     background: transparent;
-    box-shadow: 0 4px 12px rgba(13,110,253,0.04);
+    box-shadow: 0 6px 18px rgba(13,110,253,0.10);
 }
 
 .image-frame img {
