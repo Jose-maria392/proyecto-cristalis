@@ -147,14 +147,21 @@ a {
     background-color: var(--highlight-bg-hover);
 }
 
-/* Botón de configuración simplificado */
+/* Botón de configuración destacado */
 .settings-button {
-    background: transparent;
+    background: var(--highlight-bg);
     border: none;
-    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    color: var(--text-color);
-    padding: 4px 6px;
+    color: var(--highlight-text);
+    padding: 6px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(var(--highlight-color), 0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
 /* Estilo para el icono SVG del botón de tema */
@@ -163,13 +170,26 @@ a {
     height: 24px;
     vertical-align: middle;
     display: inline-block;
-    fill: currentColor; /* toma el color del botón */
+    fill: currentColor;
     stroke: currentColor;
 }
 
 .settings-button:focus {
-    outline: 2px solid var(--primary-color);
-    border-radius: 4px;
+    outline: 3px solid rgba(var(--highlight-color), 0.28);
+    outline-offset: 2px;
+}
+
+.settings-button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(var(--highlight-color), 0.16);
+}
+
+/* Clase auxiliar para fijar el botón en la esquina superior derecha si se desea */
+.settings-button.fixed-prominent {
+    position: fixed;
+    right: 18px;
+    top: 18px;
+    z-index: 1100;
 }
 
 /*estilo del menu desplegable del boton de ajustes*/

@@ -94,21 +94,35 @@ body {
     border-radius: 5px;
 }
 
-/* Marco simple para resaltar imágenes: aplicado a imágenes de detalles y tarjetas */
+/* Marco adaptativo para imágenes: se recomienda envolver la <img> en <div class="image-frame"> */
+.image-frame {
+    display: inline-block; /* se ajusta al tamaño intrínseco de la imagen */
+    padding: 6px;
+    border-radius: 10px;
+    border: 6px solid rgba(13,110,253,0.10);
+    background: transparent;
+    box-shadow: 0 4px 12px rgba(13,110,253,0.04);
+}
+
+.image-frame img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Compatibilidad: si la clase está en la propia <img>, conservar comportamiento responsivo */
 .framed-image,
 .card-image,
 .right-box img,
 .left-box img {
     display: block;
-    width: 100%;
+    max-width: 100%;
     height: auto;
     margin: 10px 0;
     border-radius: 8px;
     background-clip: padding-box;
-    /* marco sutil azul con interior limpio */
-    border: 6px solid rgba(13,110,253,0.10);
     box-shadow: none;
-    object-fit: cover;
 }
 
 /* Si prefieres un marco más discreto en pantallas pequeñas */
