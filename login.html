@@ -41,9 +41,9 @@
     </div>
 
     <!-- contenedor para el boton de crear una cuenta-->
-    <div id="register-modal" class="modal-overlay">
-        <div class="modal-content">
-            <h3>Crear Cuenta</h3>
+    <div id="register-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content" id="registerModalContent" tabindex="-1" aria-labelledby="registerModalTitle">
+            <h3 id="registerModalTitle">Crear Cuenta</h3>
 
             <form class="register-form" id="registerForm">
                 <div class="input-group">
@@ -68,7 +68,7 @@
                 </div>
 
                 <div class="modal-button-group">
-                    <button type="button" class="btn-secondary" id="close-register-modal">Atrás</button>
+                    <button type="button" class="btn-secondary" id="close-register-modal" aria-label="Cerrar diálogo de crear cuenta">Atrás</button>
                     <button type="submit" class="btn-primary">Crear Cuenta</button>
                 </div>
             </form>
@@ -76,9 +76,9 @@
     </div>
     
     <!-- contenedor para el boton de recuperar contraseña-->
-    <div id="recover-modal-step1" class="modal-overlay">
-        <div class="modal-content">
-            <h3>Recuperar Contraseña</h3>
+    <div id="recover-modal-step1" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content" id="recoverStep1Content" tabindex="-1" aria-labelledby="recoverStep1Title">
+            <h3 id="recoverStep1Title">Recuperar Contraseña</h3>
 
             <form class="recover-form-step1" id="recoverFormStep1">
                 <p>Para recuperar su Contraseña le pedimos que ingrese su correo electrónico en el la cual le mandaremos un mensaje por correo/SMS para confirmar su cuenta.</p>
@@ -88,7 +88,7 @@
                 </div>
 
                 <div class="modal-button-group">
-                    <button type="button" class="btn-secondary" id="close-recover-modal-step1">Atrás</button>
+                    <button type="button" class="btn-secondary" id="close-recover-modal-step1" aria-label="Cerrar diálogo de recuperación">Atrás</button>
                     <button type="button" class="btn-primary" id="go-to-step2">Recuperar</button>
                 </div>
             </form>
@@ -96,9 +96,9 @@
     </div>
 
     <!-- contenedor para el boton de recuperar contraseña-->
-    <div id="recover-modal-step2" class="modal-overlay">
-        <div class="modal-content">
-            <h3>Recuperación de la Contraseña</h3>
+    <div id="recover-modal-step2" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content" id="recoverStep2Content" tabindex="-1" aria-labelledby="recoverStep2Title">
+            <h3 id="recoverStep2Title">Recuperación de la Contraseña</h3>
 
             <form class="recover-form-step2" id="recoverFormStep2">
                 <p>Por favor Introduce los cuatro dígitos que has recibido por correo/SMS:</p>
@@ -110,7 +110,7 @@
                 <div id="recoverSentMessage" style="display:none;color:green;margin-bottom:8px;"></div>
 
                 <div class="modal-button-group">
-                    <button type="button" class="btn-secondary" id="back-to-step1">Atrás</button>
+                    <button type="button" class="btn-secondary" id="back-to-step1" aria-label="Volver al paso anterior">Atrás</button>
                     <button type="submit" class="btn-primary">Iniciar Sesión</button>
                 </div>
             </form>

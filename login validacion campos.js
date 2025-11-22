@@ -155,3 +155,158 @@ if (registerForm) {
     if (registerEmailInput) registerEmailInput.addEventListener('blur', validateRegisterForm);
     if (registerPasswordInput) registerPasswordInput.addEventListener('blur', validateRegisterForm);
 }
+
+// ==============================================
+// 3. FLUJO DE RECUPERACIÓN (ENVÍO Y VERIFICACIÓN)
+//    - Soporta MODO_REAL si el desarrollador establece endpoints en RECOVERY_API
+//    - Si no hay endpoints configurados, cae en MODO_SIMULADO (genera código localmente)
+// ==============================================
+
+// Configuración: sustituye las URLs por tus endpoints reales si tienes backend
+const RECOVERY_API = {
+    // Si estás ejecutando el servidor local (recovery-server), usa las rutas por defecto:
+    send: 'http://localhost:3000/api/send-recovery',
+    verify: 'http://localhost:3000/api/verify-code'
+};
+
+// Elementos del DOM para recuperación
+const recoverStep1 = document.getElementById('recover-modal-step1');
+const recoverStep2 = document.getElementById('recover-modal-step2');
+const goToStep2Btn = document.getElementById('go-to-step2');
+const closeRecoverStep1Btn = document.getElementById('close-recover-modal-step1');
+const backToStep1Btn = document.getElementById('back-to-step1');
+const recoverSentMessage = document.getElementById('recoverSentMessage');
+const recoverFormStep2 = document.getElementById('recoverFormStep2');
+const emailRecoverInput = document.getElementById('email-recover');
+const codeRecoverInput = document.getElementById('code-recover');
+
+function simulateSendCode(email) {
+    return new Promise((resolve) => {
+        // Genera un código de 4 dígitos y lo guarda temporalmente en la ventana (solo para pruebas)
+        const code = ('' + Math.floor(1000 + Math.random() * 9000));
+        window.__recoverCode = code;
+        console.info('Simulated recover code for', email, ':', code);
+        setTimeout(() => resolve({ ok: true, simulated: true }), 700);
+    });
+}
+
+function simulateVerifyCode(email, code) {
+    return new Promise((resolve) => {
+        const ok = (window.__recoverCode && String(code).trim() === String(window.__recoverCode));
+        setTimeout(() => resolve({ ok }), 300);
+    });
+}
+
+async function sendRecoveryCode(email) {
+    if (!email) throw new Error('Email requerido');
+    // Si el endpoint real está configurado, usar fetch
+    if (RECOVERY_API.send) {
+        try {
+            const res = await fetch(RECOVERY_API.send, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json();
+            return { ok: res.ok, data };
+        } catch (err) {
+            return { ok: false, error: String(err) };
+        }
+    }
+    // Modo simulado
+    return simulateSendCode(email);
+}
+
+async function verifyRecoveryCode(email, code) {
+    if (!email || !code) return { ok: false };
+    if (RECOVERY_API.verify) {
+        try {
+            const res = await fetch(RECOVERY_API.verify, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, code })
+            });
+            const data = await res.json();
+            return { ok: res.ok, data };
+        } catch (err) {
+            return { ok: false, error: String(err) };
+        }
+    }
+    // Modo simulado
+    return simulateVerifyCode(email, code);
+}
+
+// Helper: mostrar/ocultar modals simple
+function showModal(el) { if (!el) return; el.style.display = 'flex'; }
+function hideModal(el) { if (!el) return; el.style.display = 'none'; }
+
+// Botón: ir a paso 2 (envía código)
+if (goToStep2Btn) {
+    goToStep2Btn.addEventListener('click', async () => {
+        const email = emailRecoverInput ? emailRecoverInput.value.trim() : '';
+        if (!email || !isValidEmail(email)) {
+            alert('Introduce un correo válido para recuperar la contraseña.');
+            return;
+        }
+
+        // Indica al usuario que se está enviando
+        if (recoverSentMessage) { recoverSentMessage.style.display = 'block'; recoverSentMessage.style.color = 'black'; recoverSentMessage.textContent = 'Enviando código...'; }
+
+        const result = await sendRecoveryCode(email);
+
+        if (result && result.ok) {
+            // If backend indicates simulated mode and returns the code, show it clearly (developer/local mode)
+            if (result.simulated && result.code) {
+                if (recoverSentMessage) {
+                    recoverSentMessage.style.display = 'block';
+                    recoverSentMessage.style.color = 'green';
+                    recoverSentMessage.textContent = `Código enviado (simulado): ${result.code} — úsalo para verificar.`;
+                }
+            } else {
+                if (recoverSentMessage) { recoverSentMessage.style.display = 'block'; recoverSentMessage.style.color = 'green'; recoverSentMessage.textContent = 'Código enviado. Revisa tu correo (o SMS).'; }
+            }
+            // Mostrar paso 2
+            hideModal(recoverStep1);
+            showModal(recoverStep2);
+        } else {
+            const msg = (result && result.error) ? result.error : 'Error al enviar el código. Intente de nuevo.';
+            if (recoverSentMessage) { recoverSentMessage.style.display = 'block'; recoverSentMessage.style.color = 'red'; recoverSentMessage.textContent = msg; }
+        }
+    });
+}
+
+// Volver al paso 1
+if (backToStep1Btn) {
+    backToStep1Btn.addEventListener('click', () => {
+        hideModal(recoverStep2);
+        showModal(recoverStep1);
+    });
+}
+
+// Cerrar paso 1 (botón 'Atrás')
+if (closeRecoverStep1Btn) {
+    closeRecoverStep1Btn.addEventListener('click', () => hideModal(recoverStep1));
+}
+
+// Envío del formulario de verificación (paso 2)
+if (recoverFormStep2) {
+    recoverFormStep2.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailRecoverInput ? emailRecoverInput.value.trim() : '';
+        const code = codeRecoverInput ? codeRecoverInput.value.trim() : '';
+        if (!code || code.length < 3) {
+            alert('Introduce el código de 4 dígitos recibido.');
+            return;
+        }
+
+        const verification = await verifyRecoveryCode(email, code);
+        if (verification && verification.ok) {
+            alert('Código verificado. Ahora puedes restablecer tu contraseña. (Simulado)');
+            // Aquí puedes redirigir al formulario de cambio de contraseña o permitir reset
+            hideModal(recoverStep2);
+            window.location.href = 'index.html';
+        } else {
+            alert('Código incorrecto o expirado. Verifica e intenta de nuevo.');
+        }
+    });
+}

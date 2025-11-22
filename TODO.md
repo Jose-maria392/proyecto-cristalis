@@ -1,0 +1,8 @@
+- [x] Update ventana_modal_styles.css for confirmation modal: white background, centered, light green details, checkmarks, dark green "Confirmar" button.
+- [x] Update ventana_modal_hotel_uno.js: add checkmarks to details, change button to "Confirmar".
+- [ ] Update ventana_modal_hotel_dos.js: add checkmarks to details, change button to "Confirmar".
+- [ ] Update ventana_modal_hotel_tres.js: change from alert to modal with checkmarks and "Confirmar" button.
+- [ ] Update ventana_modal_paquete_uno.js: change from alert to modal with checkmarks and "Confirmar" button.
+- [ ] Update ventana_modal_paquete_dos.js: change from alert to modal with checkmarks and "Confirmar" button.
+- [ ] Update ventana_modal_paquete_tres.js: change from alert to modal with checkmarks and "Confirmar" button.
+- [ ] Test the modals in browser.

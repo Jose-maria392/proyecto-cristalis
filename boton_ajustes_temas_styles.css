@@ -214,15 +214,30 @@ a {
         padding: 6px;
         box-shadow: 0 12px 30px rgba(var(--highlight-color), 0.22), inset 0 -3px 8px rgba(255,255,255,0.05);
     }
+    /* En pantallas pequeñas no lo fijamos en la esquina: que se comporte como elemento del navbar */
     .settings-button.fixed-prominent {
-        right: 12px;
-        top: 12px;
+        position: static;
+        right: auto;
+        top: auto;
+        margin-left: 8px;
+        z-index: auto;
+        display: inline-flex;
+        transform: none;
     }
 }
 
 /* For narrow screens hide the fixed button if it overlaps content; prefer button in navbar */
 @media (max-width: 420px) {
-    .settings-button.fixed-prominent { display: none; }
+    /* En móviles estrechos, el botón fijo no debe ocultar la versión en el navbar.
+       Forzamos que se muestre dentro de la navegación en lugar de como elemento fijo. */
+    .settings-button.fixed-prominent {
+        display: inline-flex;
+        position: static;
+        right: auto;
+        top: auto;
+        margin-left: 6px;
+        z-index: auto;
+    }
 }
 
 /* Estado activo/pressed — contraste más fuerte */
